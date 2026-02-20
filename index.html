@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=440, user-scalable=no">
+<title>bKash Payment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+:root{
+  --bkash:#E2136E;
+}
+
+.key {
+  font-size: 28px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body class="bg-neutral-900 flex items-center justify-center min-h-screen">
+
+<div class="w-[440px] h-[956px] bg-gray-100 flex flex-col shadow-2xl overflow-hidden">
+
+  <!-- HEADER -->
+  <div class="bg-[var(--bkash)] text-white px-5 pt-10 pb-6">
+
+    <div class="flex items-center gap-3 mb-4">
+      <button onclick="history.back()" class="text-xl">←</button>
+      <h1 class="text-lg font-semibold">Pay Bill</h1>
+    </div>
+
+    <!-- Bill Summary Card -->
+    <div class="bg-white text-black rounded-xl p-4">
+
+      <div class="flex items-center gap-3 mb-3">
+        <img src="https://carnival.com.bd/wp-content/uploads/2021/05/logo.png"
+          class="h-8 object-contain">
+        <div>
+          <p class="font-medium">Carnival</p>
+          <p class="text-xs text-gray-500">Internet</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+        <div>
+          <p class="text-gray-500">Bill Account Number</p>
+          <p class="font-semibold">1316355</p>
+        </div>
+        <div>
+          <p class="text-gray-500">Account Name</p>
+          <p class="font-semibold">ANUVOB DAS EMON</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 text-sm">
+        <div>
+          <p class="text-gray-500">Amount</p>
+          <p class="font-semibold">৳1.00</p>
+        </div>
+        <div>
+          <p class="text-gray-500">Charge</p>
+          <p class="font-semibold text-green-600">No charge</p>
+        </div>
+        <div>
+          <p class="text-gray-500">Total</p>
+          <p class="font-semibold">৳1.00</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PIN SECTION -->
+  <div class="flex-1 flex flex-col justify-between">
+
+    <!-- PIN Input -->
+    <div class="px-6 pt-6">
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-[var(--bkash)] text-xl">🔒</div>
+        <input id="pinInput"
+          type="password"
+          maxlength="5"
+          placeholder="Enter 5-digit PIN"
+          class="flex-1 bg-transparent border-b-2 border-gray-300 py-2 outline-none text-lg tracking-widest">
+      </div>
+
+    </div>
+
+    <!-- Confirm Bar -->
+    <div class="bg-gray-400 text-white px-6 py-3 flex justify-between items-center">
+      <p>Confirm PIN</p>
+      <button onclick="confirmPayment()" class="text-xl">→</button>
+    </div>
+
+    <!-- Keypad -->
+    <div class="grid grid-cols-3 gap-y-8 text-center py-8 bg-white">
+
+      <div onclick="addNumber('1')" class="key">1</div>
+      <div onclick="addNumber('2')" class="key">2</div>
+      <div onclick="addNumber('3')" class="key">3</div>
+
+      <div onclick="addNumber('4')" class="key">4</div>
+      <div onclick="addNumber('5')" class="key">5</div>
+      <div onclick="addNumber('6')" class="key">6</div>
+
+      <div onclick="addNumber('7')" class="key">7</div>
+      <div onclick="addNumber('8')" class="key">8</div>
+      <div onclick="addNumber('9')" class="key">9</div>
+
+      <div onclick="clearPin()" class="key">⌫</div>
+      <div onclick="addNumber('0')" class="key">0</div>
+      <div onclick="confirmPayment()" class="key">↵</div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function addNumber(num){
+  const input = document.getElementById("pinInput");
+  if(input.value.length < 5){
+    input.value += num;
+  }
+}
+
+function clearPin(){
+  const input = document.getElementById("pinInput");
+  input.value = input.value.slice(0,-1);
+}
+
+function confirmPayment(){
+  const pin = document.getElementById("pinInput").value;
+
+  if(pin.length < 5){
+    alert("Please enter 5 digit PIN");
+    return;
+  }
+
+  alert("Payment Successful via bKash 🎉");
+}
+
+</script>
+
+</body>
+</html>
